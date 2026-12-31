@@ -8,7 +8,9 @@
 
 #include "LongleyRicePropagModel.h"
 #include "ntia_itm/include/itm.h"
+#include "ntia_itm/include/Errors.h"
 #include <vector>
+#include <limits>
 #include <cstring>
 
 using namespace Crc::Covlib;
@@ -70,9 +72,10 @@ int LongleyRicePropagModel::DefaultMappedLandCoverValue()
 double LongleyRicePropagModel::CalcPathLoss(double freq_mHz, double txHeight_meters, double rxHeight_meters, Crc::Covlib::Polarization pol,
                                             unsigned int sizeProfile, double deltaDist_km, double* elevProfile)
 {
-double dbloss;
+double dbloss = std::numeric_limits<double>::quiet_NaN();
 std::vector<double> lrElevProfile;
-long warnings;
+long warnings = 0;
+int rtn;
 
 	if( sizeProfile < 2 )
 		return 0;
@@ -86,16 +89,19 @@ long warnings;
 
 	if( pActivePercentageSet == LR_TIME_LOCATION_SITUATION )
 	{
-		ITM_P2P_TLS(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
+		rtn = ITM_P2P_TLS(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
 		            pol, pGroundDielectricConst, pGroundConductivity, pModeOfVariability, pTimePercent, pLocationPercent, pSituationPercent,
 		            &dbloss, &warnings);
 	}
 	else
 	{
-		ITM_P2P_CR(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
+		rtn = ITM_P2P_CR(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
 		           pol, pGroundDielectricConst, pGroundConductivity, pModeOfVariability, pConfidencePercent, pReliabilityPercent,
 		           &dbloss, &warnings);
 	}
+
+	if( rtn != SUCCESS && rtn != SUCCESS_WITH_WARNINGS )
+		return std::numeric_limits<double>::quiet_NaN();
 
 	return dbloss;
 }

@@ -91,7 +91,7 @@ double* reprClutterHeightProfile = nullptr;
 
 	return BasicTransmissionloss(freq_Ghz, pTimePercent, pLocationPercent, txLat, txLon, rxLat, rxLon, txRcagl_m, rxRcagl_m,
 	                             pol==VERTICAL_POL, sizeProfiles, distKmProfile, elevProfile, nullptr, reprClutterHeightProfile,
-	                             surfaceHeightProfile, reinterpret_cast<RadioClimaticZone*>(radioClimaticZoneProfile), pDeltaN, pN0);
+	                             surfaceHeightProfile, reinterpret_cast<RadioClimaticZone*>(radioClimaticZoneProfile), /*dct*/AUTO, /*dcr*/AUTO, pDeltaN, pN0);
 }
 
 void ITURP1812PropagModel::GetReprClutterHeightProfile(unsigned int sizeProfile, int* mappedLandCoverProfile, std::vector<double>* reprClutterHeightProfile)
