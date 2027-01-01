@@ -32,6 +32,8 @@ LongleyRicePropagModel::LongleyRicePropagModel()
 	pConfidencePercent = 50;
 	pReliabilityPercent = 50;
 	pModeOfVariability = 12;
+	pPropagationMode = LR_MODE_NOT_SET;
+	pWarnings = LR_NO_WARNINGS;
 }
 	
 LongleyRicePropagModel::~LongleyRicePropagModel()
@@ -75,7 +77,11 @@ double LongleyRicePropagModel::CalcPathLoss(double freq_mHz, double txHeight_met
 double dbloss = std::numeric_limits<double>::quiet_NaN();
 std::vector<double> lrElevProfile;
 long warnings = 0;
+IntermediateValues interValues;
 int rtn;
+
+	pPropagationMode = LR_MODE_NOT_SET;
+	pWarnings = LR_NO_WARNINGS;
 
 	if( sizeProfile < 2 )
 		return 0;
@@ -89,19 +95,21 @@ int rtn;
 
 	if( pActivePercentageSet == LR_TIME_LOCATION_SITUATION )
 	{
-		rtn = ITM_P2P_TLS(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
+		rtn = ITM_P2P_TLS_Ex(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
 		            pol, pGroundDielectricConst, pGroundConductivity, pModeOfVariability, pTimePercent, pLocationPercent, pSituationPercent,
-		            &dbloss, &warnings);
+		            &dbloss, &warnings, &interValues);
 	}
 	else
 	{
-		rtn = ITM_P2P_CR(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
+		rtn = ITM_P2P_CR_Ex(txHeight_meters, rxHeight_meters, lrElevProfile.data(), pClimaticZone, pSurfaceRefractivity, freq_mHz,
 		           pol, pGroundDielectricConst, pGroundConductivity, pModeOfVariability, pConfidencePercent, pReliabilityPercent,
-		           &dbloss, &warnings);
+		           &dbloss, &warnings, &interValues);
 	}
 
+	pWarnings = static_cast<int>(warnings);
 	if( rtn != SUCCESS && rtn != SUCCESS_WITH_WARNINGS )
 		return std::numeric_limits<double>::quiet_NaN();
+	pPropagationMode = static_cast<LRPropagationMode>(interValues.mode);
 
 	return dbloss;
 }
@@ -234,4 +242,14 @@ void LongleyRicePropagModel::SetModeOfVariability(int mode)
 int LongleyRicePropagModel::GetModeOfVariability() const
 {
 	return pModeOfVariability;
+}
+
+LRPropagationMode LongleyRicePropagModel::GetPropagationMode() const
+{
+	return pPropagationMode;
+}
+
+int LongleyRicePropagModel::GetWarnings() const
+{
+	return pWarnings;
 }
