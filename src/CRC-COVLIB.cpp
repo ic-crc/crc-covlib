@@ -378,6 +378,16 @@ namespace Crc
 			return sim->GetLongleyRiceModeOfVariability();
 		}
 
+		CRCCOVLIB_API LRPropagationMode APIENTRY GetLongleyRicePropagationMode(ISimulation* sim)
+		{
+			return sim->GetLongleyRicePropagationMode();
+		}
+
+		CRCCOVLIB_API int APIENTRY GetLongleyRiceWarnings(ISimulation* sim)
+		{
+			return sim->GetLongleyRiceWarnings();
+		}
+
 
 		// ITU-R P.1812 propagation model parameters
 

@@ -603,6 +603,16 @@ int Simulation::GetLongleyRiceModeOfVariability() const
 	return pLongleyRiceModel.GetModeOfVariability();
 }
 
+LRPropagationMode Simulation::GetLongleyRicePropagationMode() const
+{
+	return pLongleyRiceModel.GetPropagationMode();
+}
+
+int Simulation::GetLongleyRiceWarnings() const
+{
+	return pLongleyRiceModel.GetWarnings();
+}
+
 
 // ITU-R P.1812 propagation model parameters
 

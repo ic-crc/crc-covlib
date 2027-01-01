@@ -146,6 +146,32 @@ class LRModeOfVariability(enum.IntEnum):
     LR_ELIMINATE_SITUATION_VARIABILITY = 20
 
 
+class LRPropagationMode(enum.Enum):
+    LR_MODE_NOT_SET  = 0
+    LR_LINE_OF_SIGHT = 1
+    LR_DIFFRACTION   = 2
+    LR_TROPOSCATTER  = 3
+
+
+class LRWarning(enum.IntFlag):
+    LR_NO_WARNINGS                       = 0x0000
+    LR_WARN_TX_TERMINAL_HEIGHT           = 0x0001
+    LR_WARN_RX_TERMINAL_HEIGHT           = 0x0002
+    LR_WARN_FREQUENCY                    = 0x0004
+    LR_WARN_PATH_DISTANCE_TOO_BIG_1      = 0x0008
+    LR_WARN_PATH_DISTANCE_TOO_BIG_2      = 0x0010
+    LR_WARN_PATH_DISTANCE_TOO_SMALL_1    = 0x0020
+    LR_WARN_PATH_DISTANCE_TOO_SMALL_2    = 0x0040
+    LR_WARN_TX_HORIZON_ANGLE             = 0x0080
+    LR_WARN_RX_HORIZON_ANGLE             = 0x0100
+    LR_WARN_TX_HORIZON_DISTANCE_1        = 0x0200
+    LR_WARN_RX_HORIZON_DISTANCE_1        = 0x0400
+    LR_WARN_TX_HORIZON_DISTANCE_2        = 0x0800
+    LR_WARN_RX_HORIZON_DISTANCE_2        = 0x1000
+    LR_WARN_EXTREME_VARIABILITIES        = 0x2000
+    LR_WARN_SURFACE_REFRACTIVITY         = 0x4000
+
+
 class P1812ClutterCategory(enum.IntEnum):
     P1812_WATER_SEA           = 1
     P1812_OPEN_RURAL          = 2
@@ -642,6 +668,12 @@ class Simulation(object):
 
     def GetLongleyRiceModeOfVariability(self) -> int:
         return self._lib.GetLongleyRiceModeOfVariability(self._sim_ptr)
+
+    def GetLongleyRicePropagationMode(self) -> LRPropagationMode:
+        return LRPropagationMode(self._lib.GetLongleyRicePropagationMode(self._sim_ptr))
+
+    def GetLongleyRiceWarnings(self) -> LRWarning:
+        return LRWarning(self._lib.GetLongleyRiceWarnings(self._sim_ptr))
 
 
     # ITU-R P.1812 propagation model parameters
@@ -1578,6 +1610,12 @@ def _set_args_and_return_ctypes(lib):
 
     lib.GetLongleyRiceModeOfVariability.argtypes = [ctypes.c_void_p]
     lib.GetLongleyRiceModeOfVariability.restype = ctypes.c_int
+
+    lib.GetLongleyRicePropagationMode.argtypes = [ctypes.c_void_p]
+    lib.GetLongleyRicePropagationMode.restype = ctypes.c_int
+
+    lib.GetLongleyRiceWarnings.argtypes = [ctypes.c_void_p]
+    lib.GetLongleyRiceWarnings.restype = ctypes.c_int
 
 
     # ITU-R P.1812 propagation model parameters

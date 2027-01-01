@@ -66,6 +66,34 @@ namespace Crc
 			LR_ELIMINATE_SITUATION_VARIABILITY = 20
 		};
 
+		enum LRPropagationMode
+		{
+			LR_MODE_NOT_SET   = 0,
+			LR_LINE_OF_SIGHT  = 1,
+			LR_DIFFRACTION    = 2,
+			LR_TROPOSCATTER   = 3
+		};
+
+		enum LRWarning // bit flags
+		{
+			LR_NO_WARNINGS                       = 0x0000,
+			LR_WARN_TX_TERMINAL_HEIGHT           = 0x0001,
+			LR_WARN_RX_TERMINAL_HEIGHT           = 0x0002,
+			LR_WARN_FREQUENCY                    = 0x0004,
+			LR_WARN_PATH_DISTANCE_TOO_BIG_1      = 0x0008,
+			LR_WARN_PATH_DISTANCE_TOO_BIG_2      = 0x0010,
+			LR_WARN_PATH_DISTANCE_TOO_SMALL_1    = 0x0020,
+			LR_WARN_PATH_DISTANCE_TOO_SMALL_2    = 0x0040,
+			LR_WARN_TX_HORIZON_ANGLE             = 0x0080,
+			LR_WARN_RX_HORIZON_ANGLE             = 0x0100,
+			LR_WARN_TX_HORIZON_DISTANCE_1        = 0x0200,
+			LR_WARN_RX_HORIZON_DISTANCE_1        = 0x0400,
+			LR_WARN_TX_HORIZON_DISTANCE_2        = 0x0800,
+			LR_WARN_RX_HORIZON_DISTANCE_2        = 0x1000,
+			LR_WARN_EXTREME_VARIABILITIES        = 0x2000,
+			LR_WARN_SURFACE_REFRACTIVITY         = 0x4000
+		};
+
 		enum P1812ClutterCategory
 		{
 			P1812_WATER_SEA           = 1,
@@ -382,6 +410,9 @@ namespace Crc
 			virtual double GetLongleyRiceReliabilityPercentage() const = 0;
 			virtual void SetLongleyRiceModeOfVariability(int mode) = 0;
 			virtual int GetLongleyRiceModeOfVariability() const = 0;
+			// Both describe the last Longley-Rice path loss calculation made by this object.
+			virtual LRPropagationMode GetLongleyRicePropagationMode() const = 0;
+			virtual int GetLongleyRiceWarnings() const = 0;
 
 			// ITU-R P.1812 propagation model parameters
 			virtual void SetITURP1812TimePercentage(double time_percent) = 0;
@@ -642,6 +673,8 @@ namespace Crc
 		extern "C" CRCCOVLIB_API double __stdcall GetLongleyRiceReliabilityPercentage(ISimulation* sim);
 		extern "C" CRCCOVLIB_API void __stdcall SetLongleyRiceModeOfVariability(ISimulation* sim, int mode);
 		extern "C" CRCCOVLIB_API int __stdcall GetLongleyRiceModeOfVariability(ISimulation* sim);
+		extern "C" CRCCOVLIB_API LRPropagationMode __stdcall GetLongleyRicePropagationMode(ISimulation* sim);
+		extern "C" CRCCOVLIB_API int __stdcall GetLongleyRiceWarnings(ISimulation* sim);
 
 		// ITU-R P.1812 propagation model parameters
 		extern "C" CRCCOVLIB_API void __stdcall SetITURP1812TimePercentage(ISimulation* sim, double time_percent);

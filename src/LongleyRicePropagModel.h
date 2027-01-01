@@ -48,6 +48,8 @@ public:
 	double GetReliabilityPercentage() const;
 	void SetModeOfVariability(int mode);
 	int GetModeOfVariability() const;
+	Crc::Covlib::LRPropagationMode GetPropagationMode() const;
+	int GetWarnings() const;
 
 private:
 	double pSurfaceRefractivity;
@@ -61,6 +63,8 @@ private:
 	double pConfidencePercent;
 	double pReliabilityPercent;
 	int pModeOfVariability;
+	Crc::Covlib::LRPropagationMode pPropagationMode;
+	int pWarnings;
 
 	static const double MIN_PERCENT;
 	static const double MAX_PERCENT;

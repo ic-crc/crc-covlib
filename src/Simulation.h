@@ -114,6 +114,8 @@ public:
 	virtual double GetLongleyRiceReliabilityPercentage() const;
 	virtual void SetLongleyRiceModeOfVariability(int mode);
 	virtual int GetLongleyRiceModeOfVariability() const;
+	virtual Crc::Covlib::LRPropagationMode GetLongleyRicePropagationMode() const;
+	virtual int GetLongleyRiceWarnings() const;
 
 	// ITU-R P.1812 propagation model parameters
 	virtual void SetITURP1812TimePercentage(double time_percent);
